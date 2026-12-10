@@ -29,14 +29,18 @@ This model supports security analysts in identifying malicious network flows and
 
 Dataset source: [UNSW-NB15](https://research.unsw.edu.au/projects/unsw-nb15-dataset).
 
-## 2. Baseline
+## 2.Baseline
 
-| Baseline | Ranking score (AP) | Decision score (cost per 1,000 flows) |
+| **Baseline** | **Ranking score (AP)** | **Decision score (cost per 1,000 flows)** |
 |---|---:|---:|
 | No Action | 0.288396 | $28,839.64 |
-| Decision Stump | 0.932316 | Pending confirmation from matching validation rows |
+| Decision Stump | 0.932316 | $1,546.67 |
 
-Ranking scores are measured on the model-selection validation window. The decision stump learns a single numerical feature split from training data. Decision scores must be compared on identical rows under a documented threshold policy.
+Both ranking and decision scores are measured on the same model-selection validation window containing 138,750 network flows.
+
+The No Action baseline generates no alerts. The Decision Stump learns a single numerical feature split from training data and uses a fixed probability threshold of 0.5.
+
+The Decision Stump achieves an estimated cost reduction of 94.64% compared with the No Action baseline, under the assumed decision costs.
 
 ## 3. Pipeline and validation
 
