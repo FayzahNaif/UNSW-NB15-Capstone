@@ -47,7 +47,7 @@ The Decision Stump achieves an estimated cost reduction of 94.64% compared with 
 - **Preparation:** Numerical median imputation, standard scaling, categorical most-frequent imputation and one-hot encoding are implemented inside pipelines. The stump uses numerical imputation only. Preprocessing is fitted on training data.
 - **Leakage test:** A contingency table confirmed that attack_cat missingness perfectly revealed the training target. A controlled stump comparison quantified score inflation.
 - **Validation scheme:** Chronological splitting simulates learning from past traffic and predicting future traffic. Three expanding-window folds were used within training data.
-- **Test block:** Flows completed on or after 18 February 2015 at 09:00 UTC. Reserved for final evaluation after model and threshold selection. Evaluation date: [insert actual execution date].
+- **Test block:** Flows completed on or after 18 February 2015 at 09:00 UTC. Reserved for final evaluation after model and threshold selection. Evaluation date:10-12-2026.
 
 | Split | Flows | Percentage |
 |---|---:|---:|
