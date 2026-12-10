@@ -1,0 +1,246 @@
+UNSW-NB15 Capstone - Execution Outputs
+Random seed: 42
+
+--- Cell 2 ---
+Retrieving folder contents
+
+Processing file 1OfQYARY1OaJpFrMQe5MRB5S8JW8Wa5G9 NUSW-NB15_features.csv
+Processing file 1EnOYFvtsLfQyMCD259vIjMS28gmiO2Dq UNSW-NB15_1.csv
+Processing file 1amWUxjZxkBB02o5AEbI-H-rBpRa7-kOO UNSW-NB15_2.csv
+Processing file 1nqhpNJffJ0gdlkVvFOMSYFYRuE35G5Kd UNSW-NB15_3.csv
+Processing file 1Frt7WqfMH9-MEhGo6MO6HKKnuMO2MCuK UNSW-NB15_4.csv
+
+Retrieving folder contents completed
+Building directory structure
+Building directory structure completed
+Downloading...
+From: https://drive.google.com/uc?id=1OfQYARY1OaJpFrMQe5MRB5S8JW8Wa5G9
+To: /content/capstone_project/NUSW-NB15_features.csv
+100%|██████████| 4.04k/4.04k [00:00<00:00, 4.78MB/s]
+Downloading...
+From (original): https://drive.google.com/uc?id=1EnOYFvtsLfQyMCD259vIjMS28gmiO2Dq
+From (redirected): https://drive.google.com/uc?id=1EnOYFvtsLfQyMCD259vIjMS28gmiO2Dq&confirm=t&uuid=bbea22c2-792f-47fc-aec5-38cc8b9f30d9
+To: /content/capstone_project/UNSW-NB15_1.csv
+100%|██████████| 169M/169M [00:02<00:00, 60.0MB/s]
+Downloading...
+From (original): https://drive.google.com/uc?id=1amWUxjZxkBB02o5AEbI-H-rBpRa7-kOO
+From (redirected): https://drive.google.com/uc?id=1amWUxjZxkBB02o5AEbI-H-rBpRa7-kOO&confirm=t&uuid=08474ef6-0fc2-47f7-9793-c12159d31822
+To: /content/capstone_project/UNSW-NB15_2.csv
+100%|██████████| 165M/165M [00:01<00:00, 86.6MB/s]
+Downloading...
+From (original): https://drive.google.com/uc?id=1nqhpNJffJ0gdlkVvFOMSYFYRuE35G5Kd
+From (redirected): https://drive.google.com/uc?id=1nqhpNJffJ0gdlkVvFOMSYFYRuE35G5Kd&confirm=t&uuid=4c92dcd5-bc9d-40f3-9051-45ecf83265d6
+To: /content/capstone_project/UNSW-NB15_3.csv
+100%|██████████| 155M/155M [00:01<00:00, 90.7MB/s]
+Downloading...
+From: https://drive.google.com/uc?id=1Frt7WqfMH9-MEhGo6MO6HKKnuMO2MCuK
+To: /content/capstone_project/UNSW-NB15_4.csv
+100%|██████████| 97.6M/97.6M [00:01<00:00, 64.9MB/s]
+Download completed
+
+['/content/capstone_project/NUSW-NB15_features.csv',
+ '/content/capstone_project/UNSW-NB15_1.csv',
+ '/content/capstone_project/UNSW-NB15_2.csv',
+ '/content/capstone_project/UNSW-NB15_3.csv',
+ '/content/capstone_project/UNSW-NB15_4.csv']
+
+--- Cell 3 ---
+
+--- Cell 4 ---
+Dataset shape: (2540047, 32)
+Number of predictors: 28
+
+
+--- Cell 5 ---
+Dataset dimensions: (2540047, 32)
+
+label
+0    2218764
+1     321283
+Name: count, dtype: int64
+label
+0    0.873513
+1    0.126487
+Name: proportion, dtype: float64
+attack_cat    2218764
+dtype: int64
+<Figure size 640x480 with 1 Axes>
+
+--- Cell 7 ---
+Training: 1578347
+Validation: 521427
+Test: 440273
+
+
+--- Cell 8 ---
+Model selection: 138750
+Calibration: 113673
+Threshold selection: 269004
+
+
+--- Cell 11 ---
+Target                         0       1
+Attack category present                 
+False                    1462570       0
+True                           0  115777
+Excluded columns: ['srcip', 'dstip', 'sport', 'dsport', 'stime', 'ltime', 'attack_cat', 'stcpb', 'dtcpb', 'is_ftp_login', 'ct_ftp_cmd', 'ct_flw_http_mthd', 'ct_state_ttl', 'ct_srv_src', 'ct_srv_dst', 'ct_dst_ltm', 'ct_src_ltm', 'ct_src_dport_ltm', 'ct_dst_sport_ltm', 'ct_dst_src_ltm']
+Remaining predictors: 28
+
+
+--- Cell 12 ---
+          Version        AP
+0  Before removal  1.000000
+1   After removal  0.896717
+0
+
+--- Cell 13 ---
+
+--- Cell 14 ---
+
+--- Cell 15 ---
+
+--- Cell 16 ---
+Decision Stump completed
+Logistic Regression completed
+XGBoost completed
+
+                 model      AP  ROC_AUC   Brier  accuracy  precision  recall  \
+0            No Action  0.2236   0.5000  0.2236    0.7764     0.0000  0.0000   
+1       Decision Stump  0.8967   0.9830  0.0237    0.9742     0.8974  0.9989   
+2  Logistic Regression  0.9813   0.9964  0.0172    0.9766     0.9321  0.9657   
+3              XGBoost  0.9985   0.9996  0.0071    0.9889     0.9766  0.9736   
+
+       F1     FP      FN  coverage  cost_per_1000  
+0  0.0000      0  116602    0.0000     22362.0948  
+1  0.9455  13313     123    0.2489      1268.1737  
+2  0.9486   8207    3996    0.2317      1924.8428  
+3  0.9751   2723    3081    0.2229      1705.5503  
+
+--- Cell 17 ---
+Fold 1 completed: 2015-02-18 02:00:00+00:00
+Fold 2 completed: 2015-02-18 03:00:00+00:00
+Fold 3 completed: 2015-02-18 04:00:00+00:00
+
+    fold                model      AP
+0      1            No Action  0.1222
+1      1       Decision Stump  0.7450
+2      1  Logistic Regression  0.9153
+3      1              XGBoost  0.9784
+4      2            No Action  0.2286
+5      2       Decision Stump  0.9173
+6      2  Logistic Regression  0.9836
+7      2              XGBoost  0.9990
+8      3            No Action  0.2104
+9      3       Decision Stump  0.8649
+10     3  Logistic Regression  0.9772
+11     3              XGBoost  0.9965
+                       mean     std  count
+model                                     
+Decision Stump       0.8424  0.0883      3
+Logistic Regression  0.9587  0.0377      3
+No Action            0.1871  0.0569      3
+XGBoost              0.9913  0.0113      3
+
+--- Cell 18 ---
+<Figure size 800x500 with 1 Axes>
+
+--- Cell 19 ---
+
+--- Cell 20 ---
+<Figure size 700x500 with 1 Axes>
+
+--- Cell 21 ---
+                 model  threshold  precision  recall  coverage  cost_per_1000
+0       Decision Stump     0.8368     0.8973  0.9989    0.2317      1181.9899
+1  Logistic Regression     0.1523     0.9142  0.9956    0.2267      1224.1454
+2              XGBoost     0.1500     0.9225  1.0000    0.2256      1128.8308
+
+--- Cell 22 ---
+No Action              0.288396
+Decision Stump         0.932316
+Logistic Regression    0.989692
+XGBoost                0.999510
+Name: AP, dtype: float64
+AP improvement: 0.009818
+Minimum worthwhile gain: 0.01
+Selected candidate: Logistic Regression
+Operating threshold: 0.15233415
+
+
+--- Cell 23 ---
+      slice  count  missed  recall  mean_probability
+0   Generic  39822      12  0.9997            0.9887
+1  Exploits   6598     158  0.9761            0.7823
+2   Fuzzers   3507      17  0.9952            0.6849
+Weakest slice: Exploits
+
+
+--- Cell 24 ---
+Weakest slice probability distribution:
+
+count    6598.000000
+mean        0.782279
+std         0.233880
+min         0.000000
+25%         0.615909
+50%         0.805882
+75%         0.992619
+max         1.000000
+dtype: float64
+      slice  count_before  missed_before  missed_after  recall_before  \
+0   Generic         39822             12            12         0.9997   
+1  Exploits          6598            158           158         0.9761   
+2   Fuzzers          3507             17            17         0.9952   
+
+   recall_after  
+0        0.9997  
+1        0.9761  
+2        0.9952  
+             model  precision  recall    FP   FN  coverage  cost_per_1000
+0         Original     0.9142  0.9956  5231  244    0.2267      1224.1454
+1  Lower threshold     0.9139  0.9956  5254  244    0.2268      1224.5729
+
+--- Cell 25 ---
+                 model      AP  ROC_AUC   Brier  accuracy  precision  recall  \
+0            No Action  0.2019   0.5000  0.2019    0.7981     0.0000  0.0000   
+1       Decision Stump  0.8877   0.9837  0.0233    0.9745     0.8883  0.9992   
+2  Logistic Regression  0.9809   0.9966  0.0131    0.9794     0.9106  0.9960   
+3              XGBoost  0.9984   0.9996  0.0067    0.9830     0.9224  0.9999   
+
+       F1     FP     FN  coverage  cost_per_1000  
+0  0.0000      0  88904    0.0000     20192.9258  
+1  0.9405  11171     75    0.2271      1152.6939  
+2  0.9514   8698    353    0.2209      1184.5946  
+3  0.9596   7478      6    0.2189      1095.8655  
+
+--- Cell 26 ---
+Observed AP gain: 0.01749
+95% CI: [0.010963 0.026711]
+Minimum worthwhile gain: 0.01
+Evidence supports worthwhile improvement.
+
+
+--- Cell 27 ---
+Validation-selected model: Logistic Regression
+Adopt XGBoost challenger: False
+
+Selected model performance:
+
+                 model      AP  ROC_AUC   Brier  accuracy  precision  recall  \
+2  Logistic Regression  0.9809   0.9966  0.0131    0.9794     0.9106   0.996   
+
+       F1    FP   FN  coverage  cost_per_1000  
+2  0.9514  8698  353    0.2209      1184.5946  
+
+--- Cell 28 ---
+Random seed: 42
+Results and environment lock saved.
+
+
+--- Cell 29 ---
+<Figure size 800x500 with 1 Axes>
+<Figure size 700x500 with 1 Axes>
+Figures saved: ['precision_recall.png', 'calibration.png']
+
+
+--- Cell 30 ---
