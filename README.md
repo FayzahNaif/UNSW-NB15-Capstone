@@ -191,3 +191,6 @@ np.random.seed(SEED)
 
 Results are stored in `results/`. Required plots will be stored in `figures/` and execution evidence in `logs/`. Raw datasets are not included in the repository.
 
+
+SDAIA Academy: https://github.com/SDAIAAcademy
+
